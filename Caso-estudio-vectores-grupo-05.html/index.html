@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios con Vectores</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .contenedor {
+            display: flex;
+            gap: 20px;
+        }
+
+        .panel {
+            flex: 1;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .grupo {
+            margin-bottom: 15px;
+        }
+
+        button {
+            margin-right: 10px;
+            padding: 8px 12px;
+        }
+
+        #lista-productos,
+        #lista-movimientos {
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <div class="panel">
+            <h2>Simulador de Factura de Ventas (Ecuador)</h2>
+            <p>Ingrese el producto, su precio y la cantidad para agregarlo a la factura.</p>
+
+            <div class="grupo">
+                <label for="producto">Producto:</label>
+                <input type="text" id="producto" placeholder="Ej: Leche">
+            </div>
+
+            <div class="grupo">
+                <label for="precio">Precio unitario:</label>
+                <input type="number" id="precio" min="0" step="0.01" value="0.00">
+            </div>
+
+            <div class="grupo">
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" min="1" value="1">
+            </div>
+
+            <div class="grupo">
+                <button id="btn-agregar">Agregar producto</button>
+                <button id="btn-calcular">Calcular factura</button>
+                <button id="btn-limpiar">Limpiar</button>
+            </div>
+
+            <h3>Productos agregados</h3>
+            <p id="lista-productos"></p>
+
+            <h3>Resumen de la factura</h3>
+            <p>Subtotal: $<span id="subtotal">0.00</span></p>
+            <p>IVA (15%): $<span id="iva">0.00</span></p>
+            <p>Descuento: $<span id="descuento">0.00</span></p>
+            <p>Total a pagar: $<span id="total">0.00</span></p>
+
+            <p id="mensaje"></p>
+        </div>
+
+        <div class="panel">
+            <h2>Cajero Bancario Inteligente</h2>
+            <p>Ingrese un monto y seleccione si es depósito o retiro.</p>
+
+            <div class="grupo">
+                <label for="monto">Monto:</label>
+                <input type="number" id="monto" min="0" step="0.01" value="0.00">
+            </div>
+
+            <div class="grupo">
+                <label for="tipo-operacion">Operación:</label>
+                <select id="tipo-operacion">
+                    <option value="Deposito">Depósito</option>
+                    <option value="Retiro">Retiro</option>
+                </select>
+            </div>
+
+            <div class="grupo">
+                <button id="btn-realizar-movimiento">Realizar movimiento</button>
+                <button id="btn-limpiar-banco">Limpiar</button>
+            </div>
+
+            <h3>Movimientos</h3>
+            <p id="lista-movimientos"></p>
+
+            <h3>Resumen bancario</h3>
+            <p>Total depositado: $<span id="total-depositado">0.00</span></p>
+            <p>Total retirado: $<span id="total-retirado">0.00</span></p>
+            <p>Saldo final: $<span id="saldo-final">0.00</span></p>
+
+            <p id="mensaje-banco"></p>
+        </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
